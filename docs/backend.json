@@ -1,0 +1,248 @@
+
+{
+  "entities": {
+    "CleanDrive": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CleanDrive",
+      "type": "object",
+      "description": "Represents a scheduled community clean-up event or drive.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CleanDrive entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title or name of the clean-up drive."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the clean-up drive, including what to expect or bring."
+        },
+        "location": {
+          "type": "string",
+          "description": "The specific location where the clean-up drive will take place (e.g., 'Meenakshi Park, Madurai')."
+        },
+        "wardNumber": {
+          "type": "string",
+          "description": "The ward number associated with the location of the clean-up drive."
+        },
+        "startTime": {
+          "type": "string",
+          "description": "The scheduled start date and time of the clean-up drive in ISO 8601 format, including timezone offset (e.g., 2026-03-14T07:00:00+05:30).",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "The scheduled end date and time of the clean-up drive in ISO 8601 format, including timezone offset (e.g., 2026-03-14T10:00:00+05:30).",
+          "format": "date-time"
+        },
+        "maxVolunteers": {
+          "type": "number",
+          "description": "The maximum number of volunteers allowed for this drive."
+        },
+        "registeredCount": {
+          "type": "number",
+          "description": "The current count of volunteers registered for this drive."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the drive (e.g., 'UPCOMING', 'ONGOING', 'COMPLETED')."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the clean-up drive was created, typically a server-side timestamp.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "location",
+        "startTime",
+        "endTime",
+        "maxVolunteers",
+        "registeredCount",
+        "status",
+        "createdAt"
+      ]
+    },
+    "DriveRegistration": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DriveRegistration",
+      "type": "object",
+      "description": "Records a user's registration for a specific CleanDrive.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the DriveRegistration entity."
+        },
+        "driveId": {
+          "type": "string",
+          "description": "Reference to the CleanDrive that the user is registering for. (Relationship: CleanDrive 1:N DriveRegistration)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile of the volunteer. (Relationship: UserProfile 1:N DriveRegistration)"
+        },
+        "registeredAt": {
+          "type": "string",
+          "description": "Timestamp when the user registered for the drive, typically a server-side timestamp.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "driveId",
+        "userId",
+        "registeredAt"
+      ]
+    },
+    "FarmerRegistration": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FarmerRegistration",
+      "type": "object",
+      "description": "Profile information for a farmer registering in the Poo-Chakram network.",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "farmName": { "type": "string" },
+        "email": { "type": "string", format: "email" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "inputsNeeded": { "type": "string" },
+        "registeredAt": { "type": "string", format: "date-time" }
+      },
+      "required": ["fullName", "email", "registeredAt"]
+    },
+    "ToiletFeedback": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ToiletFeedback",
+      "type": "object",
+      "description": "User feedback regarding the cleanliness of a public toilet facility.",
+      "properties": {
+        "id": { "type": "string" },
+        "facilityName": { "type": "string" },
+        "rating": { "type": "number" },
+        "userId": { "type": "string" },
+        "timestamp": { "type": "string", format: "date-time" }
+      },
+      "required": ["facilityName", "rating", "timestamp"]
+    },
+    "ToiletUrgentReport": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ToiletUrgentReport",
+      "type": "object",
+      "description": "Urgent maintenance reports for toilets including location metadata.",
+      "properties": {
+        "id": { "type": "string" },
+        "facilityName": { "type": "string" },
+        "description": { "type": "string" },
+        "userLocation": {
+          "type": "object",
+          "properties": {
+            "ward": { "type": "string" },
+            "area": { "type": "string" }
+          }
+        },
+        "userId": { "type": "string" },
+        "timestamp": { "type": "string", format: "date-time" }
+      },
+      "required": ["facilityName", "description", "timestamp"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "cleanDrives/{cleanDriveId}",
+        "definition": {
+          "entityName": "CleanDrive",
+          "schema": {
+            "$ref": "#/backend/entities/CleanDrive"
+          },
+          "description": "Main collection for all community clean-up drives.",
+          "params": [
+            {
+              "name": "cleanDriveId",
+              "description": "The unique identifier for a specific CleanDrive."
+            }
+          ]
+        }
+      },
+      {
+        "path": "cleanDrives/{cleanDriveId}/registrations/{userId}",
+        "definition": {
+          "entityName": "DriveRegistration",
+          "schema": {
+            "$ref": "#/backend/entities/DriveRegistration"
+          },
+          "description": "Subcollection under each CleanDrive, recording a user's registration.",
+          "params": [
+            {
+              "name": "cleanDriveId",
+              "description": "The ID of the CleanDrive for which the user is registering."
+            },
+            {
+              "name": "userId",
+              "description": "The ID of the user registering for the drive."
+            }
+          ]
+        }
+      },
+      {
+        "path": "farmersHub/{farmerId}",
+        "definition": {
+          "entityName": "FarmerRegistration",
+          "schema": {
+            "$ref": "#/backend/entities/FarmerRegistration"
+          },
+          "description": "Collection for storing registration details of local organic farmers.",
+          "params": [
+            {
+              "name": "farmerId",
+              "description": "The unique identifier for a farmer profile."
+            }
+          ]
+        }
+      },
+      {
+        "path": "toiletFeedback/{feedbackId}",
+        "definition": {
+          "entityName": "ToiletFeedback",
+          "schema": {
+            "$ref": "#/backend/entities/ToiletFeedback"
+          },
+          "description": "Collection for storing toilet cleanliness feedback.",
+          "params": [
+            {
+              "name": "feedbackId",
+              "description": "Unique identifier for feedback."
+            }
+          ]
+        }
+      },
+      {
+        "path": "toiletUrgentReports/{reportId}",
+        "definition": {
+          "entityName": "ToiletUrgentReport",
+          "schema": {
+            "$ref": "#/backend/entities/ToiletUrgentReport"
+          },
+          "description": "Collection for storing urgent toilet maintenance reports with geo-tags.",
+          "params": [
+            {
+              "name": "reportId",
+              "description": "Unique identifier for the report."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

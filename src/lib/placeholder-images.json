@@ -1,0 +1,94 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-nature-vaigai",
+      "description": "Vaigai River / Dam with birds sitting on structure",
+      "imageUrl": "https://images.unsplash.com/photo-1444464666168-49d633b867ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920",
+      "imageHint": "river birds"
+    },
+    {
+      "id": "hero-nature-meenakshi",
+      "description": "Meenakshi Amman Temple outside with trees",
+      "imageUrl": "https://images.unsplash.com/photo-1534343980552-76bb8d73e9a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920",
+      "imageHint": "madurai temple"
+    },
+    {
+      "id": "hero-nature-agriculture",
+      "description": "Half dry + half green agriculture land split view",
+      "imageUrl": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920",
+      "imageHint": "agriculture land"
+    },
+    {
+      "id": "hero-nature-palace",
+      "description": "Pink heritage building (Thirumalai Palace) garden walkway",
+      "imageUrl": "https://images.unsplash.com/photo-1664095163365-409ae33fce5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920",
+      "imageHint": "heritage building"
+    },
+    {
+      "id": "hero-nature-palms",
+      "description": "Palm trees against a cinematic sky",
+      "imageUrl": "https://images.unsplash.com/photo-1505506005804-2404c47ea821?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920",
+      "imageHint": "palm trees"
+    },
+    {
+      "id": "hero-nature-teppakulam",
+      "description": "Vandiyur Mariamman Teppakulam (Great Temple Tank)",
+      "imageUrl": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920",
+      "imageHint": "temple tank"
+    },
+    {
+      "id": "hero-nature-yanaimalai",
+      "description": "Yanaimalai (Elephant Hill) scenic natural rock formation",
+      "imageUrl": "https://images.unsplash.com/photo-1621206363092-38d3e7cff455?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920",
+      "imageHint": "elephant hill"
+    },
+    {
+      "id": "hero-nature-koodal-alagar",
+      "description": "Koodal Azhagar Temple iconic tower architecture",
+      "imageUrl": "https://images.unsplash.com/photo-1600100397608-f010e423b971?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920",
+      "imageHint": "indian temple"
+    },
+    {
+      "id": "reward-mango",
+      "description": "Alphonso Mango Sapling",
+      "imageUrl": "https://images.unsplash.com/photo-1553334832-59c5b1b9e53a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "imageHint": "mango tree"
+    },
+    {
+      "id": "reward-neem",
+      "description": "Neem Tree Sapling",
+      "imageUrl": "https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "imageHint": "neem tree"
+    },
+    {
+      "id": "reward-banyan",
+      "description": "Banyan Tree",
+      "imageUrl": "https://images.unsplash.com/photo-1512428813834-c702c7702b78?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "imageHint": "banyan tree"
+    },
+    {
+      "id": "reward-pine",
+      "description": "Mountain Pine Tree",
+      "imageUrl": "https://images.unsplash.com/photo-1544239649-42387152e369?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "imageHint": "pine tree"
+    },
+    {
+      "id": "reward-teak",
+      "description": "Teak Forest Tree",
+      "imageUrl": "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "imageHint": "forest tree"
+    },
+    {
+      "id": "reward-mahogany",
+      "description": "Ancient Mahogany Tree",
+      "imageUrl": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "imageHint": "large tree"
+    },
+    {
+      "id": "reward-coconut",
+      "description": "Dwarf Coconut Palm",
+      "imageUrl": "https://images.unsplash.com/photo-1528475412713-2cd467784821?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "imageHint": "coconut palm"
+    }
+  ]
+}
